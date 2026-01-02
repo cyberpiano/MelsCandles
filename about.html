@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Story | Mel's Candles and Gems</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --lilac: #f3effa;
+        --rose: #e19da4;
+        --white: #ffffff;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: var(--white);
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3,
+      .serif {
+        font-family: "Playfair Display", serif;
+      }
+
+      .text-rose {
+        color: var(--rose);
+      }
+      .bg-lilac {
+        background-color: var(--lilac);
+      }
+      .bg-rose {
+        background-color: var(--rose);
+      }
+
+      /* NAV GLASS STYLE FROM CONTACT.HTML */
+      .nav-glass {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+
+      /* Transitions */
+      .reveal {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: all 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Hero Overlay */
+      .hero-gradient {
+        background: linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 0) 0%,
+          rgba(255, 255, 255, 1) 100%
+        );
+      }
+
+      .rose-tint {
+        background-color: rgba(225, 157, 164, 0.1);
+      }
+    </style>
+  </head>
+  <body class="text-gray-800">
+    <nav
+      class="fixed w-full z-50 nav-glass border-b border-purple-50 px-6 py-4 flex justify-between items-center"
+    >
+      <div class="text-2xl font-bold tracking-tighter serif">
+        <a href="index.html">MELS<span class="text-rose">.</span></a>
+      </div>
+
+      <button id="menu-btn" class="md:hidden text-gray-800 focus:outline-none">
+        <i class="fa-solid fa-bars-staggered text-2xl"></i>
+      </button>
+
+      <div
+        id="nav-links"
+        class="hidden absolute top-full left-0 w-full bg-white border-b border-purple-50 flex-col p-8 space-y-6 text-xs uppercase tracking-[0.2em] font-medium md:static md:w-auto md:bg-transparent md:border-none md:p-0 md:flex md:flex-row md:space-y-0 md:space-x-10 md:flex"
+      >
+        <a href="index.html" class="hover:text-rose transition">Home</a>
+        <a href="about.html" class="text-rose">About</a>
+        <a href="products.html" class="hover:text-rose transition">Products</a>
+        <a href="services.html" class="hover:text-rose transition">Services</a>
+        <a href="contact.html" class="hover:text-rose transition">Contact</a>
+
+        <a
+          href="contact.html"
+          class="md:hidden bg-gray-900 text-white px-6 py-3 text-center text-xs uppercase tracking-widest"
+        >
+          Inquire Now
+        </a>
+      </div>
+
+      <a
+        href="contact.html"
+        class="hidden md:block bg-gray-900 text-white px-6 py-2 text-xs uppercase tracking-widest hover:bg-rose transition duration-500"
+      >
+        <i class="fa-regular fa-envelope mr-2"></i> Inquire
+      </a>
+    </nav>
+
+    <header
+      class="relative h-[75vh] flex items-center justify-center overflow-hidden"
+    >
+      <img
+        src="https://images.unsplash.com/photo-1496062031456-07b8f162a322?auto=format&fit=crop&q=80"
+        alt="Luxury Roses"
+        class="absolute inset-0 w-full h-full object-cover"
+      />
+      <div class="absolute inset-0 hero-gradient"></div>
+
+      <div class="relative text-center reveal active">
+        <span
+          class="text-rose uppercase tracking-[0.4em] text-xs mb-4 block font-bold"
+          >Small-Batch Artistry</span
+        >
+        <h1 class="text-6xl md:text-8xl leading-none">
+          Our <span class="italic font-light text-rose">Essence</span>
+        </h1>
+      </div>
+    </header>
+
+    <section class="py-24 bg-white relative">
+      <div class="container mx-auto px-8 max-w-6xl">
+        <div class="grid md:grid-cols-2 gap-20 items-center">
+          <div class="reveal">
+            <div class="inline-block p-3 rose-tint rounded-full mb-6 text-rose">
+              <i class="fa-solid fa-feather-pointed fa-2x"></i>
+            </div>
+            <h2 class="text-5xl mb-8 leading-tight">
+              Meet <br /><span class="italic font-light">Melisa Matshazi</span>
+            </h2>
+            <p class="text-gray-600 text-lg leading-relaxed mb-6">
+              "Welcome to Mel’s Candles and Jewelry, where we combine the art of
+              scent with the beauty of custom design."
+            </p>
+            <p class="text-gray-600 leading-relaxed mb-8">
+              Founded with a passion for craftsmanship and a love for unique
+              design, Mel's Candles and Gems aims to enhance your lifestyle with
+              our handcrafted products.
+            </p>
+            <div
+              class="flex items-center space-x-4 border-t border-gray-100 pt-8"
+            >
+              <div
+                class="bg-rose text-white w-12 h-12 rounded-full flex items-center justify-center"
+              >
+                <i class="fa-solid fa-quote-left"></i>
+              </div>
+              <p class="serif italic text-gray-500 text-xl">
+                Experience the difference of heart-made artistry.
+              </p>
+            </div>
+          </div>
+          <div class="reveal relative" style="transition-delay: 0.3s">
+            <div
+              class="absolute -top-8 -left-10 w-full h-full bg-lilac -z-10 rounded-sm"
+            ></div>
+            <img
+              src="images/about.jpg"
+              alt="The Artisan"
+              class="shadow-2xl grayscale hover:grayscale-0 transition duration-1000 w-full object-cover h-[550px]"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="container mx-auto px-8 text-center">
+        <h2 class="serif text-3xl mb-6">
+          Mels<span class="text-rose">.</span>
+        </h2>
+        <p class="text-gray-500 max-w-sm mx-auto mb-8">
+          Artisan creations in genuine leather, copper, and hand-poured wax.
+        </p>
+        <div class="flex justify-center space-x-6 text-xl text-rose mb-12">
+          <a href="#" class="hover:text-gray-900 transition"
+            ><i class="fa-brands fa-instagram"></i
+          ></a>
+          <a href="#" class="hover:text-gray-900 transition"
+            ><i class="fa-brands fa-facebook"></i
+          ></a>
+          <a href="#" class="hover:text-gray-900 transition"
+            ><i class="fa-brands fa-whatsapp"></i
+          ></a>
+        </div>
+
+    <footer id="contact" class="bg-white pt-20 pb-10">
+      <div class="container mx-auto px-8">
+        <div class="grid md:grid-cols-4 gap-12 mb-20">
+          <div class="col-span-2">
+            <h2 class="serif text-3xl mb-6 uppercase tracking-tighter">
+              Mels<span class="text-rose">.</span>
+            </h2>
+            <p class="text-gray-500 max-w-sm mb-6">
+              Experience the difference of small-batch, heart-made artistry. We
+              create items that reflect your individuality.
+            </p>
+            <p class="text-rose font-bold italic underline decoration-rose/30">
+              <i class="fa-solid fa-globe mr-2"></i> melscandlesandgems
+            </p>
+          </div>
+          <div>
+            <h4
+              class="text-xs uppercase tracking-widest font-bold mb-6 text-rose"
+            >
+              Quick Links
+            </h4>
+            <ul class="space-y-4 text-sm text-gray-600">
+              <li>
+                <a href="index.html" class="hover:text-rose transition"
+                  ><i class="fa-solid fa-chevron-right text-[10px] mr-2"></i
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a href="about.html" class="hover:text-rose transition"
+                  ><i class="fa-solid fa-chevron-right text-[10px] mr-2"></i
+                  >About</a
+                >
+              </li>
+              <li>
+                <a href="products.html" class="hover:text-rose transition"
+                  ><i class="fa-solid fa-chevron-right text-[10px] mr-2"></i
+                  >Products</a
+                >
+              </li>
+              <li>
+                <a href="services.html" class="hover:text-rose transition"
+                  ><i class="fa-solid fa-chevron-right text-[10px] mr-2"></i
+                  >Services</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4
+              class="text-xs uppercase tracking-widest font-bold mb-6 text-rose"
+            >
+              Contact
+            </h4>
+            <ul class="space-y-4 text-sm text-gray-600">
+              <li>
+                <i class="fa-regular fa-envelope mr-2 text-rose"></i>
+                melscandlesgems@gmail.com
+              </li>
+              
+              <li class="flex space-x-6 pt-4 text-xl">
+                <a href="https://www.instagram.com/elevateyourmoodwithmelisa?igsh=d25odHUzNWJ2OWVq&utm_source=qr" class="hover:text-rose transition"
+                  ><i class="fa-brands fa-instagram"></i
+                ></a>
+                <a href="https://www.tiktok.com/@melscandlesandgems?_r=1&_t=ZP-92giYIDEgJy" class="hover:text-rose transition"
+                  ><i class="fa-brands fa-tiktok"></i
+                ></a>
+                <a href="https://snapchat.com/t/PY1Uqdf0" class="hover:text-rose transition"
+                  ><i class="fa-brands fa-snapchat"></i
+                ></a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="border-t border-gray-100 pt-10 text-center">
+          <p class="text-xs text-gray-400 uppercase tracking-widest">
+            &copy; 2026 Mel's Candles and Gems. All Rights Reserved.
+          </p>
+        </div>
+      </div>
+    </footer> 
+
+    <script>
+      function reveal() {
+        var reveals = document.querySelectorAll(".reveal");
+        for (var i = 0; i < reveals.length; i++) {
+          var windowHeight = window.innerHeight;
+          var elementTop = reveals[i].getBoundingClientRect().top;
+          var elementVisible = 100;
+          if (elementTop < windowHeight - elementVisible) {
+            reveals[i].classList.add("active");
+          }
+        }
+      }
+      window.addEventListener("scroll", reveal);
+      reveal();
+
+      const menuBtn = document.getElementById("menu-btn");
+      const navLinks = document.getElementById("nav-links");
+
+      menuBtn.addEventListener("click", () => {
+        navLinks.classList.toggle("hidden");
+        navLinks.classList.toggle("flex");
+
+        // Change icon to 'X' when open
+        const icon = menuBtn.querySelector("i");
+        icon.classList.toggle("fa-bars-staggered");
+        icon.classList.toggle("fa-xmark");
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Us | Mel's Candles and Gems</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --lilac: #f3effa;
+        --rose: #e19da4;
+        --white: #ffffff;
+        --whatsapp: #25d366;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        scroll-behavior: smooth;
+        background-color: var(--white);
+      }
+      h1,
+      h2,
+      h3,
+      .serif {
+        font-family: "Playfair Display", serif;
+      }
+
+      .bg-lilac {
+        background-color: var(--lilac);
+      }
+      .text-rose {
+        color: var(--rose);
+      }
+      .bg-rose {
+        background-color: var(--rose);
+      }
+
+      /* Animations */
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 1s ease-out;
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* WhatsApp Floating Button */
+      .whatsapp-float {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background-color: var(--whatsapp);
+        color: white;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+        z-index: 1000;
+        transition: transform 0.3s ease;
+      }
+      .whatsapp-float:hover {
+        transform: scale(1.1);
+      }
+
+      .pulse-badge {
+        position: absolute;
+        top: -2px;
+        right: -2px;
+        width: 15px;
+        height: 15px;
+        background: red;
+        border: 2px solid white;
+        border-radius: 50%;
+        animation: pulse-red 2s infinite;
+      }
+
+      @keyframes pulse-red {
+        0% {
+          transform: scale(0.95);
+          box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.7);
+        }
+        70% {
+          transform: scale(1);
+          box-shadow: 0 0 0 10px rgba(255, 0, 0, 0);
+        }
+        100% {
+          transform: scale(0.95);
+          box-shadow: 0 0 0 0 rgba(255, 0, 0, 0);
+        }
+      }
+
+      /* NEW: Rose Pink Map Frame Styling */
+      .map-frame {
+        background: white;
+        padding: 15px;
+        border: 2px solid var(--rose); /* Rose Pink Border */
+        box-shadow: 0 25px 50px -12px rgba(225, 157, 164, 0.25); /* Rose-tinted shadow */
+        border-radius: 30px; /* Highly Rounded Edges */
+        transition: all 0.5s ease;
+      }
+
+      .map-frame:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 35px 60px -12px rgba(225, 157, 164, 0.4);
+      }
+
+      .map-inner-container {
+        border-radius: 20px; /* Rounds the actual map edges */
+        overflow: hidden;
+        -webkit-mask-image: -webkit-radial-gradient(
+          white,
+          black
+        ); /* Fix for overflow hidden on some browsers */
+      }
+
+      .nav-glass {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(10px);
+      }
+
+      input,
+      textarea {
+        border-bottom: 1px solid #e5e7eb !important;
+        transition: border-color 0.3s;
+      }
+      input:focus,
+      textarea:focus {
+        outline: none;
+        border-color: var(--rose) !important;
+      }
+    </style>
+  </head>
+  <body class="text-gray-800">
+    <a href="https://wa.me/+14432206024" target="_blank" class="whatsapp-float">
+      <i class="fa-brands fa-whatsapp"></i>
+      <div class="pulse-badge"></div>
+    </a>
+
+    <nav
+      class="fixed w-full z-50 nav-glass border-b border-purple-50 px-6 py-4 flex justify-between items-center"
+    >
+      <div class="text-2xl font-bold tracking-tighter serif">
+        <a href="index.html">MELS<span class="text-rose">.</span></a>
+      </div>
+
+      <button id="menu-btn" class="md:hidden text-gray-800 focus:outline-none">
+        <i class="fa-solid fa-bars-staggered text-2xl"></i>
+      </button>
+
+      <div
+        id="nav-links"
+        class="hidden absolute top-full left-0 w-full bg-white border-b border-purple-50 flex-col p-8 space-y-6 text-xs uppercase tracking-[0.2em] font-medium md:static md:w-auto md:bg-transparent md:border-none md:p-0 md:flex md:flex-row md:space-y-0 md:space-x-10 md:flex"
+      >
+        <a href="index.html" class="hover:text-rose transition">Home</a>
+        <a href="about.html" class="hover:text-rose transition">About</a>
+        <a href="products.html" class="hover:text-rose transition">Products</a>
+        <a href="services.html" class="hover:text-rose transition">Services</a>
+        <a href="contact.html" class="text-rose">Contact</a>
+
+        <a
+          href="contact.html"
+          class="md:hidden bg-gray-900 text-white px-6 py-3 text-center text-xs uppercase tracking-widest"
+        >
+          Inquire Now
+        </a>
+      </div>
+
+      <a
+        href="contact.html"
+        class="hidden md:block bg-gray-900 text-white px-6 py-2 text-xs uppercase tracking-widest hover:bg-rose transition duration-500"
+      >
+        <i class="fa-regular fa-envelope mr-2"></i> Inquire
+      </a>
+    </nav>
+
+    <header
+      class="relative pt-48 pb-24 flex items-center justify-center overflow-hidden bg-white"
+    >
+      <div class="absolute inset-0 z-0">
+        <img
+          src="images/hero3.jpg"
+          alt="Contact Background"
+          class="w-full h-full object-cover opacity-30"
+        />
+        <div
+          class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-white"
+        ></div>
+      </div>
+
+      <div
+        class="container mx-auto px-8 text-center relative z-10 reveal active"
+      >
+        <h1 class="text-5xl md:text-7xl mb-4">
+          Get in <span class="italic font-light text-rose">Touch</span>
+        </h1>
+        <p class="text-gray-500 uppercase tracking-[0.3em] text-xs">
+          We would love to hear from you
+        </p>
+
+        <div class="mt-8 flex justify-center">
+          <div class="w-12 h-[1px] bg-rose/40"></div>
+        </div>
+      </div>
+    </header>
+
+    <section class="py-24 bg-white">
+      <div class="container mx-auto px-8">
+        <div class="grid lg:grid-cols-2 gap-20">
+          <div class="reveal">
+            <h3 class="serif text-3xl mb-8">Send a Message</h3>
+            <form id="whatsapp-form" class="space-y-8">
+              <div class="grid md:grid-cols-2 gap-8">
+                <input
+                  type="text"
+                  id="name"
+                  placeholder="Your Name"
+                  required
+                  class="w-full py-3 bg-transparent border-0 border-b border-gray-200"
+                />
+                <input
+                  type="email"
+                  id="email"
+                  placeholder="Email Address"
+                  required
+                  class="w-full py-3 bg-transparent border-0 border-b border-gray-200"
+                />
+              </div>
+              <div class="grid md:grid-cols-2 gap-8">
+                <input
+                  type="tel"
+                  id="phone"
+                  placeholder="Contact Number"
+                  required
+                  class="w-full py-3 bg-transparent border-0 border-b border-gray-200"
+                />
+                <input
+                  type="text"
+                  id="location"
+                  placeholder="Your Location"
+                  required
+                  class="w-full py-3 bg-transparent border-0 border-b border-gray-200"
+                />
+              </div>
+              <textarea
+                id="message"
+                rows="4"
+                placeholder="How can we help you?"
+                required
+                class="w-full py-3 bg-transparent border-0 border-b border-gray-200"
+              ></textarea>
+
+              <button
+                type="button"
+                onclick="sendToWhatsApp()"
+                class="bg-gray-900 text-white px-12 py-4 uppercase text-xs tracking-widest hover:bg-rose transition duration-500 shadow-lg group"
+              >
+                Send Message
+                <i
+                  class="fa-brands fa-whatsapp ml-2 text-lg group-hover:scale-110 transition"
+                ></i>
+              </button>
+            </form>
+          </div>
+
+          <div class="reveal" style="transition-delay: 0.2s">
+            <h3 class="serif text-3xl mb-8">Connect With Us</h3>
+            <div class="space-y-10">
+              <div class="flex items-start space-x-6">
+                <div class="text-rose text-2xl mt-1">
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold uppercase tracking-widest text-xs mb-2">
+                    Our Studio
+                  </h4>
+                  <p class="text-gray-500">
+                    Locate Our Office with the Map below.
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-start space-x-6">
+                <div class="text-rose text-2xl mt-1">
+                  <i class="fa-solid fa-phone"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold uppercase tracking-widest text-xs mb-2">
+                    WhatsApp
+                  </h4>
+                  <p class="text-gray-500">+1(443) 220-6024</p>
+                </div>
+              </div>
+              <div class="flex items-start space-x-6">
+                <div class="text-rose text-2xl mt-1">
+                  <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold uppercase tracking-widest text-xs mb-2">
+                    Email
+                  </h4>
+                  <p class="text-gray-500">melscandlesgems@gmail.com</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-12 flex space-x-6 text-2xl text-gray-400">
+              <a
+                href="https://www.instagram.com/elevateyourmoodwithmelisa?igsh=d25odHUzNWJ2OWVq&utm_source=qr"
+                target="_blank"
+                class="hover:text-rose transition"
+                ><i class="fa-brands fa-instagram"></i
+              ></a>
+              <a
+                href="https://snapchat.com/t/PY1Uqdf0"
+                target="_blank"
+                class="hover:text-rose transition"
+                ><i class="fa-brands fa-snapchat"></i
+              ></a>
+              <a
+                href="https://www.tiktok.com/@melscandlesandgems?_r=1&_t=ZP-92giYIDEgJy"
+                target="_blank"
+                class="hover:text-rose transition"
+                ><i class="fa-brands fa-tiktok"></i
+              ></a>
+              <a
+                href="https://wa.me/+14432206024"
+                target="_blank"
+                class="hover:text-rose transition"
+                ><i class="fa-brands fa-whatsapp"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-20 bg-lilac/30">
+      <div class="container mx-auto px-8 max-w-5xl">
+        <div class="reveal map-frame">
+          <div
+            class="map-inner-container h-[450px] grayscale hover:grayscale-0 transition duration-1000"
+          >
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3744.439308009636!2d28.5954099!3d-20.1990579!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1eb5572c7f9dd741%3A0xbb995ec9c73d58ee!2sHillside%20Walk!5e0!3m2!1sen!2sgh!4v1767206523709!5m2!1sen!2sgh"
+              width="100%"
+              height="100%"
+              style="border: 0"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="bg-white pt-20 pb-10 border-t border-purple-50">
+      <div class="container mx-auto px-8">
+        <div class="grid md:grid-cols-4 gap-12 mb-20">
+          <div class="col-span-2">
+            <h2 class="serif text-3xl mb-6 uppercase tracking-tighter">
+              MELS<span class="text-rose">.</span>
+            </h2>
+            <p class="text-gray-500 max-w-sm mb-6">
+              Experience the difference of small-batch, heart-made artistry.
+            </p>
+          </div>
+          <div>
+            <h4
+              class="text-xs uppercase tracking-widest font-bold mb-6 text-rose"
+            >
+              Navigation
+            </h4>
+            <ul class="space-y-4 text-sm text-gray-600">
+              <li>
+                <a href="index.html" class="hover:text-rose transition">Home</a>
+              </li>
+              <li>
+                <a href="about.html" class="hover:text-rose transition"
+                  >About</a
+                >
+              </li>
+              <li>
+                <a href="products.html" class="hover:text-rose transition"
+                  >Products</a
+                >
+              </li>
+              <li>
+                <a href="services.html" class="hover:text-rose transition"
+                  >Services</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4
+              class="text-xs uppercase tracking-widest font-bold mb-6 text-rose"
+            >
+              Business Info
+            </h4>
+            <p class="text-sm text-gray-600 mb-4 font-bold">Melisa Matshazi</p>
+            <p class="text-sm text-gray-500 italic">
+              "Combining the art of scent with custom design."
+            </p>
+          </div>
+        </div>
+        <div class="border-t border-gray-100 pt-10 text-center">
+          <p class="text-xs text-gray-400 uppercase tracking-widest">
+            © 2026 Mel's Candles and Gems.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      function sendToWhatsApp() {
+        // 1. Get the values from the form
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+        const phone = document.getElementById("phone").value;
+        const location = document.getElementById("location").value;
+        const message = document.getElementById("message").value;
+
+        // 2. Validate that fields aren't empty
+        if (!name || !email || !message) {
+          alert(
+            "Please fill in the required fields so I can assist you better!"
+          );
+          return;
+        }
+
+        // 3. Your WhatsApp Number
+        const whatsappNumber = "14432206024";
+
+        // 4. Format the message (The %0A creates a new line in WhatsApp)
+        const encodedMessage =
+          `*New Inquiry: Mel's Candles and Gems*%0A%0A` +
+          `*Name:* ${name}%0A` +
+          `*Email:* ${email}%0A` +
+          `*Phone:* ${phone}%0A` +
+          `*Location:* ${location}%0A` +
+          `*Message:* ${message}`;
+
+        // 5. Open the WhatsApp URL
+        const url = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+        window.open(url, "_blank").focus();
+      }
+      function reveal() {
+        var reveals = document.querySelectorAll(".reveal");
+        for (var i = 0; i < reveals.length; i++) {
+          var windowHeight = window.innerHeight;
+          var elementTop = reveals[i].getBoundingClientRect().top;
+          var elementVisible = 100;
+          if (elementTop < windowHeight - elementVisible) {
+            reveals[i].classList.add("active");
+          }
+        }
+      }
+      window.addEventListener("scroll", reveal);
+      reveal();
+
+      const menuBtn = document.getElementById("menu-btn");
+      const navLinks = document.getElementById("nav-links");
+
+      menuBtn.addEventListener("click", () => {
+        navLinks.classList.toggle("hidden");
+        navLinks.classList.toggle("flex");
+
+        // Change icon to 'X' when open
+        const icon = menuBtn.querySelector("i");
+        icon.classList.toggle("fa-bars-staggered");
+        icon.classList.toggle("fa-xmark");
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Workshops & Services | Mel's Candles and Gems</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --lilac: #f3effa;
+        --rose: #e19da4;
+        --white: #ffffff;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        scroll-behavior: smooth;
+        background-color: var(--white);
+      }
+      h1,
+      h2,
+      h3,
+      .serif {
+        font-family: "Playfair Display", serif;
+      }
+
+      .bg-lilac {
+        background-color: var(--lilac);
+      }
+      .text-rose {
+        color: var(--rose);
+      }
+      .bg-rose {
+        background-color: var(--rose);
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 1s ease-out;
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .nav-glass {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(10px);
+      }
+
+      .service-card {
+        transition: all 0.5s ease;
+      }
+      .service-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(225, 157, 164, 0.1);
+      }
+    </style>
+  </head>
+  <body class="text-gray-800">
+    <nav
+      class="fixed w-full z-50 nav-glass border-b border-purple-50 px-6 py-4 flex justify-between items-center"
+    >
+      <div class="text-2xl font-bold tracking-tighter serif">
+        <a href="index.html">MELS<span class="text-rose">.</span></a>
+      </div>
+
+      <button id="menu-btn" class="md:hidden text-gray-800 focus:outline-none">
+        <i class="fa-solid fa-bars-staggered text-2xl"></i>
+      </button>
+
+      <div
+        id="nav-links"
+        class="hidden absolute top-full left-0 w-full bg-white border-b border-purple-50 flex-col p-8 space-y-6 text-xs uppercase tracking-[0.2em] font-medium md:static md:w-auto md:bg-transparent md:border-none md:p-0 md:flex md:flex-row md:space-y-0 md:space-x-10 md:flex"
+      >
+        <a href="index.html" class="hover:text-rose transition">Home</a>
+        <a href="about.html" class="hover:text-rose transition">About</a>
+        <a href="products.html" class="hover:text-rose transition">Products</a>
+        <a href="services.html" class="text-rose">Services</a>
+        <a href="contact.html" class="hover:text-rose transition">Contact</a>
+
+        <a
+          href="contact.html"
+          class="md:hidden bg-gray-900 text-white px-6 py-3 text-center text-xs uppercase tracking-widest"
+        >
+          Inquire Now
+        </a>
+      </div>
+
+      <a
+        href="contact.html"
+        class="hidden md:block bg-gray-900 text-white px-6 py-2 text-xs uppercase tracking-widest hover:bg-rose transition duration-500"
+      >
+        <i class="fa-regular fa-envelope mr-2"></i> Inquire
+      </a>
+    </nav>
+
+    <header
+      class="relative pt-48 pb-32 flex items-center justify-center overflow-hidden bg-gray-900"
+    >
+      <div class="absolute inset-0 z-0">
+        <img
+          src="images/hero2.jpg"
+          alt="Artisan Workshop"
+          class="w-full h-full object-cover opacity-40"
+        />
+        <div
+          class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/20 to-gray-900"
+        ></div>
+      </div>
+
+      <div
+        class="container mx-auto px-8 relative z-10 text-center reveal active"
+      >
+        <span
+          class="text-rose font-bold tracking-[0.5em] text-[10px] uppercase block mb-6 drop-shadow-md"
+        >
+          The Artisan Experience
+        </span>
+
+        <h1 class="text-5xl md:text-8xl mb-8 text-white">
+          Workshops <span class="italic font-light text-rose">&</span> Services
+        </h1>
+
+        <p
+          class="max-w-2xl mx-auto text-gray-200 leading-relaxed text-lg font-light drop-shadow-sm"
+        >
+          Step into the world of Melisa Matshazi. From learning the craft of
+          hand-poured candles to commissioning Mels corporate gifts, we bring
+          artistry to your doorstep.
+        </p>
+
+        <div class="mt-16 flex flex-col items-center">
+          <div
+            class="w-[1px] h-12 bg-gradient-to-b from-rose to-transparent"
+          ></div>
+        </div>
+      </div>
+    </header>
+
+    <section class="py-24 bg-white">
+      <div class="container mx-auto px-8">
+        <div class="grid md:grid-cols-2 gap-16 items-center">
+          <div class="reveal">
+            <img
+              src="images/service.jpg"
+              class="w-full h-[700px] object-cover rounded-sm shadow-2xl"
+            />
+          </div>
+          <div class="reveal">
+            <h2 class="text-4xl mb-6">Learn the Craft</h2>
+            <p class="text-gray-600 mb-8 leading-relaxed">
+              Join our immersive workshops where we teach you the alchemy of
+              candle making and the precision of leather jewelry design. Perfect
+              for team building, bridal showers, or a personal creative escape.
+            </p>
+            <ul class="space-y-6 mb-10">
+              <li class="flex items-start">
+                <i class="fa-solid fa-fire-burner text-rose mt-1 mr-4"></i>
+                <div>
+                  <h4 class="font-bold text-sm uppercase tracking-widest">
+                    Candle Pouring 101
+                  </h4>
+                  <p class="text-gray-500 text-sm">
+                    Master the art of scent blending and small-batch wax
+                    pouring.
+                  </p>
+                </div>
+              </li>
+              <li class="flex items-start">
+                <i class="fa-solid fa-gem text-rose mt-1 mr-4"></i>
+                <div>
+                  <h4 class="font-bold text-sm uppercase tracking-widest">
+                    Jewelry Fundamentals
+                  </h4>
+                  <p class="text-gray-500 text-sm">
+                    Work with genuine leather, copper, and iconic shell
+                    elements.
+                  </p>
+                </div>
+              </li>
+            </ul>
+            <a
+              href="contact.html"
+              class="inline-block border-b-2 border-rose pb-2 text-xs font-bold uppercase tracking-widest hover:text-rose transition"
+              >Request Workshop Dates</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-24 bg-lilac">
+      <div class="container mx-auto px-8">
+        <div class="text-center mb-16 reveal">
+          <h2 class="text-4xl serif mb-4">Mels Solutions</h2>
+          <p class="text-gray-400 uppercase tracking-widest text-xs">
+            For Events, Brands, and Gifting
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="reveal service-card bg-white p-10">
+            <i class="fa-solid fa-gift text-rose text-3xl mb-6"></i>
+            <h4 class="serif text-2xl mb-4">Corporate Gifting</h4>
+            <p class="text-gray-500 text-sm leading-relaxed mb-6">
+              Custom candle scents and branded jewelry sets for your clients and
+              employees.
+            </p>
+            <a
+              href="contact.html"
+              class="text-xs font-bold uppercase tracking-widest text-rose"
+              >Learn More</a
+            >
+          </div>
+          <div
+            class="reveal service-card bg-white p-10"
+            style="transition-delay: 0.2s"
+          >
+            <i class="fa-solid fa-microchip text-rose text-3xl mb-6"></i>
+            <h4 class="serif text-2xl mb-4">Custom Commission</h4>
+            <p class="text-gray-500 text-sm leading-relaxed mb-6">
+              Work directly with Melisa to design a one-of-a-kind metallic or
+              leather piece.
+            </p>
+            <a
+              href="contact.html"
+              class="text-xs font-bold uppercase tracking-widest text-rose"
+              >Book Consultation</a
+            >
+          </div>
+          <div
+            class="reveal service-card bg-white p-10"
+            style="transition-delay: 0.4s"
+          >
+            <i class="fa-solid fa-van-shuttle text-rose text-3xl mb-6"></i>
+            <h4 class="serif text-2xl mb-4">Mobile Workshops</h4>
+            <p class="text-gray-500 text-sm leading-relaxed mb-6">
+              We bring the artisan experience to your office, event space, or
+              private home.
+            </p>
+            <a
+              href="contact.html"
+              class="text-xs font-bold uppercase tracking-widest text-rose"
+              >Check Availability</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="bg-white pt-20 pb-10 border-t border-purple-50">
+      <div class="container mx-auto px-8">
+        <div class="grid md:grid-cols-4 gap-12 mb-20">
+          <div class="col-span-2">
+            <h2 class="serif text-3xl mb-6 uppercase tracking-tighter">
+              Mels<span class="text-rose">.</span>
+            </h2>
+            <p class="text-gray-500 max-w-sm mb-6">
+              Experience the difference of small-batch, heart-made artistry. We
+              create items that reflect your individuality.
+            </p>
+            <p class="text-rose font-bold italic underline decoration-rose/30">
+              <i class="fa-solid fa-globe mr-2"></i> melscandlesandgems
+            </p>
+          </div>
+          <div>
+            <h4
+              class="text-xs uppercase tracking-widest font-bold mb-6 text-rose"
+            >
+              Quick Links
+            </h4>
+            <ul class="space-y-4 text-sm text-gray-600">
+              <li>
+                <a href="index.html" class="hover:text-rose transition"
+                  ><i class="fa-solid fa-chevron-right text-[10px] mr-2"></i
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a href="about.html" class="hover:text-rose transition"
+                  ><i class="fa-solid fa-chevron-right text-[10px] mr-2"></i
+                  >About</a
+                >
+              </li>
+              <li>
+                <a href="products.html" class="hover:text-rose transition"
+                  ><i class="fa-solid fa-chevron-right text-[10px] mr-2"></i
+                  >Products</a
+                >
+              </li>
+              <li>
+                <a href="contact.html" class="hover:text-rose transition"
+                  ><i class="fa-solid fa-chevron-right text-[10px] mr-2"></i
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4
+              class="text-xs uppercase tracking-widest font-bold mb-6 text-rose"
+            >
+              Contact
+            </h4>
+            <ul class="space-y-4 text-sm text-gray-600">
+              <li>
+                <i class="fa-regular fa-envelope mr-2 text-rose"></i>
+                melscandlesgems@gmail.com
+              </li>
+            
+              <li class="flex space-x-6 pt-4 text-xl">
+                <a href="https://www.instagram.com/elevateyourmoodwithmelisa?igsh=d25odHUzNWJ2OWVq&utm_source=qr" class="hover:text-rose transition"
+                  ><i class="fa-brands fa-instagram"></i
+                ></a>
+                <a href="https://www.tiktok.com/@melscandlesandgems?_r=1&_t=ZP-92giYIDEgJy" class="hover:text-rose transition"
+                  ><i class="fa-brands fa-tiktok"></i
+                ></a>
+                <a href="https://snapchat.com/t/PY1Uqdf0" class="hover:text-rose transition"
+                  ><i class="fa-brands fa-snapchat"></i
+                ></a>
+              </li>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="border-t border-gray-100 pt-10 text-center">
+          <p class="text-xs text-gray-400 uppercase tracking-widest">
+            &copy; 2026 Mel's Candles and Gems. All Rights Reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      function reveal() {
+        var reveals = document.querySelectorAll(".reveal");
+        for (var i = 0; i < reveals.length; i++) {
+          var windowHeight = window.innerHeight;
+          var elementTop = reveals[i].getBoundingClientRect().top;
+          var elementVisible = 100;
+          if (elementTop < windowHeight - elementVisible) {
+            reveals[i].classList.add("active");
+          }
+        }
+      }
+      window.addEventListener("scroll", reveal);
+      reveal();
+
+      const menuBtn = document.getElementById("menu-btn");
+      const navLinks = document.getElementById("nav-links");
+
+      menuBtn.addEventListener("click", () => {
+        navLinks.classList.toggle("hidden");
+        navLinks.classList.toggle("flex");
+
+        // Change icon to 'X' when open
+        const icon = menuBtn.querySelector("i");
+        icon.classList.toggle("fa-bars-staggered");
+        icon.classList.toggle("fa-xmark");
+      });
+    </script>
+  </body>
+</html>
